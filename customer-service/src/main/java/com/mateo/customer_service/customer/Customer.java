@@ -1,4 +1,4 @@
-package com.mateo.customer_service.entity;
+package com.mateo.customer_service.customer;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

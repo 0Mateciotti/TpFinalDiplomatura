@@ -1,6 +1,5 @@
-package com.mateo.customer_service.repository;
+package com.mateo.customer_service.customer;
 
-import com.mateo.customer_service.entity.Customer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
