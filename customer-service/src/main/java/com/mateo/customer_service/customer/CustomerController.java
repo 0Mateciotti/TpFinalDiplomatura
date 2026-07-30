@@ -1,5 +1,6 @@
 package com.mateo.customer_service.customer;
 
+import com.mateo.customer_service.dto.CustomerProfileDTO;
 import com.mateo.customer_service.dto.CustomerRequestDTO;
 import com.mateo.customer_service.dto.CustomerResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +40,10 @@ public class CustomerController {
     @DeleteMapping("/{id}")
     public void deleteCustomer(@PathVariable Long id) {
         customerService.deleteById(id);
+    }
+    @GetMapping("/{id}/products")
+    public CustomerProfileDTO getCustomerProfile(@PathVariable Long id) {
+        return customerService.getCustomerProfile(id);
     }
 }
 

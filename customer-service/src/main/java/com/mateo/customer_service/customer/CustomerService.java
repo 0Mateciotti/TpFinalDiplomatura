@@ -1,7 +1,10 @@
 package com.mateo.customer_service.customer;
 
+import com.mateo.customer_service.client.ProductClient;
+import com.mateo.customer_service.dto.CustomerProfileDTO;
 import com.mateo.customer_service.dto.CustomerRequestDTO;
 import com.mateo.customer_service.dto.CustomerResponseDTO;
+import com.mateo.customer_service.dto.ProductResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +18,9 @@ public class CustomerService {
 
     @Autowired
     private CustomerMapper customerMapper;
+
+    @Autowired
+    private ProductClient productClient;
 
     public List<CustomerResponseDTO> getCustomers() {
         return customerRepository.findAll().stream()
@@ -46,5 +52,12 @@ public class CustomerService {
 
     public void deleteById(Long id) {
         customerRepository.deleteById(id);
+    }
+
+    public CustomerProfileDTO getCustomerProfile(Long id) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new CustomerNotFoundException("Cliente no encontrado con id: " + id));
+        List<ProductResponseDTO> productos = productClient.getProductsByClienteId(id);
+        return new CustomerProfileDTO(customerMapper.toResponseDTO(customer), productos);
     }
 }

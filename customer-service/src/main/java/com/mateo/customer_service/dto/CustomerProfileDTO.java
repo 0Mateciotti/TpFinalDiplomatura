@@ -1,5 +1,9 @@
 package com.mateo.customer_service.dto;
 
-public class CustomerProfileDTO {
+import java.util.List;
 
+public record CustomerProfileDTO(
+        CustomerResponseDTO cliente,
+        List<ProductResponseDTO> productos
+) {
 }
