@@ -1,35 +1,26 @@
-package com.mateo.product_service.product;
+package com.mateo.product_service.producto;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
+import jakarta.persistence.MappedSuperclass;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Entity
-@AllArgsConstructor
+@MappedSuperclass
 @NoArgsConstructor
 @Data
-public class Product {
+public abstract class Producto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private Long clienteId;
-    @Enumerated(EnumType.STRING)
-
-    private TipoProducto tipo;
-    private BigDecimal montoAsociado;
     private boolean activo;
 
     @CreationTimestamp

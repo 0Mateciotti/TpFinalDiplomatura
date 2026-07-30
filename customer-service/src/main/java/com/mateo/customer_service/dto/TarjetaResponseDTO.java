@@ -3,11 +3,10 @@ package com.mateo.customer_service.dto;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-public record ProductResponseDTO(
+public record TarjetaResponseDTO(
         Long id,
         Long clienteId,
-        TipoProducto tipo,
-        BigDecimal montoAsociado,
+        BigDecimal limite,
         boolean activo,
         LocalDateTime fechaAlta
 ) {

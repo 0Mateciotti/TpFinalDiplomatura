@@ -1,10 +1,12 @@
 package com.mateo.customer_service.customer;
 
 import com.mateo.customer_service.client.ProductClient;
+import com.mateo.customer_service.dto.CuentaResponseDTO;
 import com.mateo.customer_service.dto.CustomerProfileDTO;
 import com.mateo.customer_service.dto.CustomerRequestDTO;
 import com.mateo.customer_service.dto.CustomerResponseDTO;
-import com.mateo.customer_service.dto.ProductResponseDTO;
+import com.mateo.customer_service.dto.PrestamoResponseDTO;
+import com.mateo.customer_service.dto.TarjetaResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -57,7 +59,9 @@ public class CustomerService {
     public CustomerProfileDTO getCustomerProfile(Long id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new CustomerNotFoundException("Cliente no encontrado con id: " + id));
-        List<ProductResponseDTO> productos = productClient.getProductsByClienteId(id);
-        return new CustomerProfileDTO(customerMapper.toResponseDTO(customer), productos);
+        List<CuentaResponseDTO> cuentas = productClient.getCuentasByClienteId(id);
+        List<PrestamoResponseDTO> prestamos = productClient.getPrestamosByClienteId(id);
+        List<TarjetaResponseDTO> tarjetas = productClient.getTarjetasByClienteId(id);
+        return new CustomerProfileDTO(customerMapper.toResponseDTO(customer), cuentas, prestamos, tarjetas);
     }
 }

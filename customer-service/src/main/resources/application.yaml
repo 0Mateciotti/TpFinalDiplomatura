@@ -1,23 +1,5 @@
-server:
-  port: 8081
-
 spring:
   application:
     name: customer-service
   config:
     import: optional:configserver:http://localhost:8888
-  datasource:
-    url: jdbc:mysql://localhost:3306/customerdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password: 12345
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka

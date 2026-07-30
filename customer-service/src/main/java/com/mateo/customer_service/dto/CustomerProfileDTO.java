@@ -4,6 +4,8 @@ import java.util.List;
 
 public record CustomerProfileDTO(
         CustomerResponseDTO cliente,
-        List<ProductResponseDTO> productos
+        List<CuentaResponseDTO> cuentas,
+        List<PrestamoResponseDTO> prestamos,
+        List<TarjetaResponseDTO> tarjetas
 ) {
 }
